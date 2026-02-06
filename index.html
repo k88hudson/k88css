@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="k88.css">
+  <title>k88.css — Base Stylesheet Demo</title>
+  <style>
+    /* Test: project styles should easily override @layer base */
+    .override-test {
+      color: oklch(0.6 0.2 30);
+      font-style: italic;
+    }
+  </style>
+</head>
+
+<body style="max-width: 70ch; margin-inline: auto; padding: 2rem 1rem;">
+
+  <header>
+    <h1>k88.css Base Demo</h1>
+    <p>A minimal CSS base. <a href="#anchor-target">Jump to anchor test</a></p>
+  </header>
+
+  <nav>
+    <a href="#typography">Typography</a> &middot;
+    <a href="#lists">Lists</a> &middot;
+    <a href="#forms">Forms</a> &middot;
+    <a href="#media">Media</a> &middot;
+    <a href="#code">Code</a>
+  </nav>
+
+  <hr>
+
+  <!-- Typography -->
+  <section id="typography">
+    <h2>Typography</h2>
+
+    <h1>Heading 1 &mdash; The quick brown fox jumps over the lazy dog</h1>
+    <h2>Heading 2 &mdash; Fluid sizing scales with the viewport</h2>
+    <h3>Heading 3 &mdash; Balance wrapping keeps lines even</h3>
+    <h4>Heading 4</h4>
+    <h5>Heading 5</h5>
+    <h6>Heading 6</h6>
+
+    <p>Call me Ishmael. Some years ago&mdash;never mind how long precisely&mdash;having little or no money in my purse,
+      and nothing particular to interest me on shore, I thought I would sail about a little and see the watery part of
+      the world. It is a way I have of driving off the spleen and regulating the circulation. Whenever I find myself
+      growing grim about the mouth; whenever it is a damp, drizzly November in my soul; whenever I find myself
+      involuntarily pausing before coffin warehouses, and bringing up the rear of every funeral I meet; and especially
+      whenever my hypos get such an upper hand of me, that it requires a strong moral principle to prevent me from
+      deliberately stepping into the street, and methodically knocking people&rsquo;s hats off&mdash;then, I account it
+      high time to get to sea as soon as I can.</p>
+
+    <p>&ldquo;Hanging punctuation is nice.&rdquo; but it is only available on Safari right now.</p>
+
+    <p>There now is your insular city of the Manhattoes, belted round by wharves as Indian isles by coral
+      reefs&mdash;commerce surrounds it with her surf. Right and left, the streets take you waterward.</p>
+
+    <p><small>From <cite>Moby-Dick</cite> by Herman Melville, 1851.</small></p>
+
+    <h3>Links</h3>
+    <p>Here is <a href="https://example.com">an inline link</a>.</p>
+
+    <p class="override-test">This paragraph uses a project-level class to confirm <code>@layer base</code> is easily
+      overridden.</p>
+  </section>
+
+  <hr>
+
+  <!-- Lists -->
+  <section id="lists">
+    <h2>Lists</h2>
+
+    <h3>Ordered List</h3>
+    <ol>
+      <li>First item with pretty text wrapping that prevents orphans on longer lines of text</li>
+      <li>Second item</li>
+      <li>Third item</li>
+    </ol>
+
+    <h3>Unordered List</h3>
+    <ul>
+      <li>Apples</li>
+      <li>Oranges</li>
+      <li>Bananas</li>
+    </ul>
+
+    <h3>Unstyled List (<code>role="list"</code>)</h3>
+    <ul role="list">
+      <li>No bullets here</li>
+      <li>Semantically still a list</li>
+      <li>Markers removed via <code>[role="list"]</code></li>
+    </ul>
+  </section>
+
+  <hr>
+
+  <!-- Forms -->
+  <section id="forms">
+    <h2>Form Elements</h2>
+
+    <form onsubmit="return false">
+      <p>
+        <label for="name">Name</label>
+        <input type="text" id="name" placeholder="Your name">
+      </p>
+      <p>
+        <label for="email">Email</label>
+        <input type="email" id="email" placeholder="you@example.com">
+      </p>
+      <p>
+        <label for="message">Message (no rows &mdash; gets min-height: 10em)</label>
+        <textarea id="message" placeholder="Type something..."></textarea>
+      </p>
+      <p>
+        <label for="color">Favorite color</label>
+        <select id="color">
+          <option>Red</option>
+          <option>Blue</option>
+          <option>Green</option>
+        </select>
+      </p>
+      <p>
+        <button type="submit">Submit</button>
+      </p>
+    </form>
+  </section>
+
+  <hr>
+
+  <!-- Media -->
+  <section id="media">
+    <h2>Media Elements</h2>
+    <p>Images are constrained to <code>max-width: 100%</code> with <code>height: auto</code>.</p>
+    <img src="https://picsum.photos/800/400" alt="Random placeholder image" width="800" height="400">
+  </section>
+
+  <hr>
+
+  <!-- Code -->
+  <section id="code">
+    <h2>Code Blocks</h2>
+
+    <p>Inline <code>code</code> uses the default monospace font. Block code respects <code>tab-size: 2</code>:</p>
+
+    <pre><code>function greet(name) {
+	return `Hello, ${name}!`;
+}
+</code></pre>
+  </section>
+
+  <hr />
+
+  <!-- Anchor target test -->
+  <section id="anchor-target" style="padding-top: 2rem;">
+    <h2>Anchor Target Test</h2>
+    <p>If you clicked the link at the top, this section should be visible with <code>scroll-margin-block: 5ex</code>
+      preventing it from hiding under any fixed header.</p>
+  </section>
+
+  <hr />
+
+  <!-- Long word test -->
+  <section style="border: 1px solid red; width: 10rem;">
+    <h2>Word Breaking</h2>
+    <p>Long words, for example like the word Pneumonoultramicroscopicsilicovolcanoconiosis or
+      https://www.example.com/very/long/url/that/should/wrap/properly/instead/of/overflowing/the/container should break
+      gracefully thanks to <code>overflow-wrap: break-word</code>.</p>
+  </section>
+
+  <hr />
+
+  <footer>
+    <p><small>k88css &mdash; a minimal CSS base with artisan typography</small></p>
+  </footer>
+
+</body>
+
+</html>
